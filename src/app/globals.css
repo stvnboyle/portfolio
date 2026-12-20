@@ -2051,6 +2051,10 @@ kbd {
   white-space: nowrap;
 }
 
+.post__claps::before {
+  content: " · ";
+}
+
 .post .arrow {
   color: var(--fg-muted);
 }
@@ -2092,6 +2096,15 @@ kbd {
 
   .post:has(.post__cover) :is(.post__meta, .arrow) {
     align-self: start;
+  }
+
+  /* On a phone the clap count gets its own line rather than run into the arrow. */
+  .post__claps {
+    display: block;
+  }
+
+  .post__claps::before {
+    content: none;
   }
 }
 

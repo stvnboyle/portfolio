@@ -302,6 +302,9 @@ function Writing({ articles }: { articles: Article[] }) {
                 <span className="post__title">{article.title}</span>
                 <span className="post__meta">
                   {article.date} · {article.readingMinutes} min
+                  {article.claps !== null && (
+                    <span className="post__claps">{article.claps.toLocaleString("en-GB")} claps</span>
+                  )}
                 </span>
                 <Arrow />
               </a>

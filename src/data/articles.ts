@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { claps } from "./claps";
 import { inlineCode } from "./inline-code";
 
 export type Heading = { id: string; text: string; level: 2 | 3 };
@@ -19,6 +20,8 @@ export type Article = {
   /** The post's preview image on Medium: the file name of its first image, if it has one (see `coverUrl`). */
   cover: string | null;
   readingMinutes: number;
+  /** Claps on Medium, from claps.ts; null if not recorded. */
+  claps: number | null;
   /** The post body, cleaned up for this site (see `prepare`). */
   html: string;
   toc: Heading[];
@@ -186,6 +189,7 @@ function parseFeed(xml: string): Article[] {
       cover: firstMatch(content, /<img[^>]*\bsrc="https:\/\/cdn-images-1\.medium\.com\/max\/\d+\/([^"\/]+)"/) || null,
       excerpt: text.slice(0, 220).trim() + (text.length > 220 ? "…" : ""),
       readingMinutes: Math.max(1, Math.round(words / 220)),
+      claps: claps[id] ?? null,
       ...prepare(content, id),
     };
   });
