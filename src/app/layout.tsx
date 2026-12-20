@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import { profile } from "@/data/profile";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
@@ -48,7 +49,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The theme (data-theme) is set by the boot script before React hydrates, so it won't match the server HTML.
-    <html lang="en-GB" className={GeistMono.variable} suppressHydrationWarning>
+    <html lang="en-GB" className={`${GeistMono.variable} ${GeistSans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

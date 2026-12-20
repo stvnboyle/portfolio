@@ -63,7 +63,8 @@ npm run check:shaders
 npm run build            # static export to out/
 ```
 
-Verify visually before calling UI work done: serve `out/` (`python3 -m http.server 4173 -d out`) and
+Verify visually before calling UI work done: serve `out/` with `npx serve out -l 4189` (not `python3 -m http.server`: it lists the
+`writing/<slug>/` folder instead of serving `<slug>.html`, so post pages look broken) and
 screenshot desktop (1440×900) and mobile (390×844) with headless Chromium
 (`--enable-unsafe-webgpu --use-angle=metal`; playwright-core is available under
 `~/git-good/node_modules/.pnpm`). Headless Chrome caps at 30fps — that isn't a perf regression.
