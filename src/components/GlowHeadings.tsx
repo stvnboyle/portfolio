@@ -5,6 +5,11 @@ import { useEffect } from "react";
 const SELECTOR = ".hero__name, .section__title";
 /** Seconds for a lit letter to settle back. */
 const SETTLE = 0.9;
+/** On load a wave of the same light crosses the name: seconds before it starts, and to cross. */
+const SWEEP_DELAY = 0.3;
+const SWEEP = 1.3;
+/** How far ahead of the wave letters start to light, as a fraction of the name's diagonal. */
+const SWEEP_REACH = 0.16;
 
 type Glyph = { el: HTMLElement; heat: number };
 
@@ -61,7 +66,8 @@ function glowAt(t: number) {
 /**
  * Makes the name and section headings glow under the pointer: letters near it
  * light up in the same vivid colours the agents take on while they work, then
- * settle back once the pointer moves on.
+ * settle back once the pointer moves on. On load the same light crosses the
+ * name once, from its top left to its bottom right.
  */
 export function GlowHeadings() {
   useEffect(() => {
@@ -80,10 +86,28 @@ export function GlowHeadings() {
     let frame = 0;
     let last = 0;
 
+    // The load sweep: each of the name's letters by how far along the diagonal it sits (0..1).
+    const name = headings.find((h) => h.el.matches(".hero__name"));
+    let sweep: { time: number; along: Map<Glyph, number> } | null = null;
+    if (name && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const box = name.el.getBoundingClientRect();
+      const along = new Map<Glyph, number>();
+      for (const g of name.glyphs) {
+        const r = g.el.getBoundingClientRect();
+        const x = (r.left + r.width / 2 - box.left) / box.width;
+        const y = (r.top + r.height / 2 - box.top) / box.height;
+        along.set(g, (x + y) / 2);
+      }
+      sweep = { time: -SWEEP_DELAY, along };
+    }
+
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
-      let active = Boolean(pointer);
+      if (sweep && (sweep.time += dt) > SWEEP) sweep = null;
+      // Runs from just before the first letter to just past the last.
+      const front = sweep ? (sweep.time / SWEEP) * (1 + 2 * SWEEP_REACH) - SWEEP_REACH : 0;
+      let active = Boolean(pointer || sweep);
       for (const heading of headings) {
         const size = parseFloat(getComputedStyle(heading.el).fontSize) || 16;
         const reach = size * 1.5;
@@ -95,7 +119,13 @@ export function GlowHeadings() {
             const near = Math.max(0, 1 - d / reach);
             heat = Math.max(heat, near * near * (3 - 2 * near));
           }
-          if (Math.abs(heat - g.heat) > 0.002 || (heat < 0.002 && g.heat > 0)) {
+          const along = sweep?.along.get(g);
+          if (along !== undefined) {
+            const near = Math.max(0, 1 - Math.abs(front - along) / SWEEP_REACH);
+            heat = Math.max(heat, near * near * (3 - 2 * near));
+          }
+          // Every change counts: at high frame rates each step of the fade is tiny.
+          if (heat !== g.heat) {
             g.heat = heat < 0.002 ? 0 : heat;
             g.el.style.setProperty("--heat", g.heat.toFixed(3));
             // Colour arrives almost at once; the glow and lift follow the heat.
@@ -111,6 +141,8 @@ export function GlowHeadings() {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     };
+
+    if (sweep) wake();
 
     const cleanups = headings.map((heading) => {
       const onMove = (e: PointerEvent) => {
