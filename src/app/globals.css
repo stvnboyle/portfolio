@@ -631,12 +631,17 @@ kbd {
   margin-bottom: 18px;
 }
 
+/* Stacked one name to a line, so it can run larger than a single line could. */
 .hero__name {
-  font-size: var(--text-display);
-  line-height: 1;
+  font-size: clamp(3rem, 11vw, 6.25rem);
+  line-height: 0.96;
   letter-spacing: -0.06em;
   font-weight: 500;
   margin-bottom: 22px;
+}
+
+.hero__line {
+  display: block;
 }
 
 /*

@@ -43,12 +43,12 @@ const TRAIL_SCALE = 4096;
 /** Every fresh load plays out from the same seed, so the swarm goes the same way each time. */
 const SEED = 20260918;
 /**
- * How the name comes in: "network", four robots wire up the letters and charge
+ * How the name comes in: "none", it's simply there; "network", four robots wire up the letters and charge
  * them with pulses (network.ts); "print", one robot prints it in layers like a
  * 3D printer (print.ts); "formation", the swarm assembles it and bursts away
  * (formation.ts); or "bolts", four robots shoot it in letter by letter (intro.ts).
  */
-const INTRO = "network" as "network" | "print" | "formation" | "bolts";
+export const INTRO = "none" as "none" | "network" | "print" | "formation" | "bolts";
 /** How often the swarm's state is copied back, to carry it over to the next page load. */
 const SNAPSHOT_MS = 1000;
 

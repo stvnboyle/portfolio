@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SceneStats } from "@/gfx/scene";
-import { startAgents } from "@/gfx/agents";
+import { INTRO, startAgents } from "@/gfx/agents";
 import { profile } from "@/data/profile";
 import { WebVitals } from "./WebVitals";
 import { Spinner } from "./Spinner";
@@ -39,9 +39,15 @@ export function Hero() {
   const status = field.kind === "live" ? field.status : null;
 
   return (
-    // data-intro starts "pending" (the name as an outline); the swarm's intro
-    // (gfx/intro.ts) moves it to "etching" and then "done" on the element itself.
-    <section className="hero" id="top" ref={heroRef} data-field={field.kind} data-intro="pending">
+    // With an intro (INTRO in gfx/agents.ts), data-intro starts "pending" (the name hidden) and the
+    // swarm moves it to "etching" and then "done"; with none, the name is there from the first paint.
+    <section
+      className="hero"
+      id="top"
+      ref={heroRef}
+      data-field={field.kind}
+      data-intro={INTRO === "none" ? "done" : "pending"}
+    >
       <canvas ref={canvasRef} className="hero__canvas" aria-hidden />
       {/* Task labels are pinned over the canvas here. */}
       <div className="hero__overlay" aria-hidden />
@@ -49,7 +55,15 @@ export function Hero() {
       <div className="shell hero__inner">
         <WebVitals />
         <p className="hero__eyebrow">{profile.roles.join(" · ")}</p>
-        <h1 className="hero__name">{profile.name}</h1>
+        {/* One name to a line. The spaces stay in the text, so it reads and copies as one name. */}
+        <h1 className="hero__name">
+          {profile.fullName.split(" ").map((part, i) => (
+            <span key={part} className="hero__line">
+              {i > 0 && " "}
+              {part}
+            </span>
+          ))}
+        </h1>
       </div>
 
       <div className="shell hero__hud">
