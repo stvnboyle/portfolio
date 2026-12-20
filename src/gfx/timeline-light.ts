@@ -14,11 +14,11 @@ const LIGHT: Rgb[] = [
   [0.35, 0.62, 1.0], // study: blue
   [1.0, 0.36, 0.66], // helloworld: pink
 ];
-/** The same lanes as ink for the light theme: deeper, so they hold against the pale page. */
+/** The same lanes for the light theme: a touch deeper than the light, still vivid. Mirrors --lane-* in globals.css. */
 const INK: Rgb[] = [
-  [0.03, 0.6, 0.53], // work: teal
-  [0.16, 0.42, 0.9], // study: blue
-  [0.85, 0.2, 0.48], // helloworld: pink
+  [0.0, 0.66, 0.57], // work: teal
+  [0.16, 0.42, 1.0], // study: blue
+  [0.93, 0.18, 0.53], // helloworld: pink
 ];
 /** Where the reading line sits, as a fraction of the viewport height. */
 const READING_LINE = 0.55;

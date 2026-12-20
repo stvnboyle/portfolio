@@ -4,7 +4,7 @@ const STORAGE_KEY = "theme";
 /** Fired on <html> whenever the theme changes, from the toggle or the OS. */
 export const THEME_EVENT = "themechange";
 /** Mirrors --bg in globals.css for each theme, for the browser's theme-color. */
-const THEME_COLOR: Record<Theme, string> = { light: "#f6f6f4", dark: "#0a0a0b" };
+const THEME_COLOR: Record<Theme, string> = { light: "#ebe9e3", dark: "#0a0a0b" };
 
 /**
  * Runs inline in <head>, before first paint, so the page never flashes the wrong theme. A choice

@@ -60,6 +60,7 @@
   /* Text in a tone colour: pure on dark; on paper, deepened towards --fg so pale tones stay readable. */
   --tone-strength: 100%;
   /* Timeline lanes (data/timeline.ts). */
+  --lane-work: var(--fg);
   --lane-study: #6aa8ff;
   --lane-helloworld: #ff8fb8;
 
@@ -70,33 +71,38 @@
    the OS. Same layout and motion; the vivid colours are deepened a step so they hold their
    contrast on paper. */
 :root[data-theme="light"] {
-  --bg: #f6f6f4;
-  --surface: #fdfdfc;
-  --surface-2: #ececea;
-  --line: rgb(20 20 30 / 0.1);
-  --line-strong: rgb(20 20 30 / 0.18);
+  /* Soft stone rather than white: easier on the eye, and the colours sit on it instead of
+     floating on a glare. Cards are a step lighter, so they still lift off the page. */
+  --bg: #ebe9e3;
+  --surface: #f4f3ef;
+  --surface-2: #e0ded6;
+  --line: rgb(40 34 30 / 0.11);
+  --line-strong: rgb(40 34 30 / 0.2);
 
-  --fg: #17171b;
-  --fg-dim: #52525a;
-  --fg-muted: #76767e;
+  --fg: #1a1a1f;
+  --fg-dim: #4c4b52;
+  --fg-muted: #727077;
 
-  --glow-1: #e3197f;
-  --glow-2: #7b3cf0;
-  --glow-3: #1a62e8;
-  --glow-4: #079e8b;
+  /* The glow ramp, only a touch deeper than on the dark page, so it stays vivid on paper. */
+  --glow-1: #f0287f;
+  --glow-2: #8a46ff;
+  --glow-3: #2a6cff;
+  --glow-4: #00b39b;
 
-  --good: #16a038;
-  --warn: #d47500;
+  --good: #12a63a;
+  --warn: #e07b00;
 
-  --ink: 20 20 30;
-  --bg-rgb: 246 246 244;
+  --ink: 40 34 30;
+  --bg-rgb: 235 233 227;
   --fg-strong: #0e0e12;
   --hot-edge: #0e0e12;
-  --drop: rgb(30 30 50 / 0.16);
-  --del: #c8304f;
-  --tone-strength: 72%;
-  --lane-study: #2f6fe0;
-  --lane-helloworld: #d6337a;
+  --drop: rgb(50 40 30 / 0.16);
+  --del: #d93158;
+  /* Text in a tone colour keeps most of it; only a little --fg goes in to hold contrast. */
+  --tone-strength: 90%;
+  --lane-work: #00a891;
+  --lane-study: #2a6cff;
+  --lane-helloworld: #ec2f86;
 
   color-scheme: light;
 }
@@ -869,11 +875,11 @@ kbd {
     0 0 calc(var(--heat) * 18px) color-mix(in srgb, var(--glow, transparent) calc(var(--heat) * 30%), transparent);
 }
 
-/* On paper the neon ramp is too pale to read as type, so lit letters take a deeper shade of it. */
+/* On paper lit letters take the ramp nearly as it is, just a shade deeper so they read as type. */
 :root[data-theme="light"] [data-g] {
   color: color-mix(
     in oklab,
-    color-mix(in oklab, var(--glow, currentColor) 78%, #000) calc(var(--mix) * 100%),
+    color-mix(in oklab, var(--glow, currentColor) 94%, #000) calc(var(--mix) * 100%),
     currentColor
   );
 }
@@ -1894,13 +1900,13 @@ kbd {
   background: var(--tone);
 }
 
-/* On paper the graph is drawn in ink: firmer lines, and nodes without the glow, which reads as a smudge. */
+/* On paper the graph is drawn in coloured ink: firmer lines, and nodes with only a faint glow. */
 :root[data-theme="light"] .graph__line {
-  background: color-mix(in srgb, var(--tone) 60%, transparent);
+  background: color-mix(in srgb, var(--tone) 70%, transparent);
 }
 
 :root[data-theme="light"] .graph__node {
-  box-shadow: inset 0 0 0 2px var(--tone);
+  box-shadow: inset 0 0 0 2px var(--tone), 0 0 8px color-mix(in srgb, var(--tone) 30%, transparent);
 }
 
 .commit__date,

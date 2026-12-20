@@ -5,7 +5,7 @@ import { education, roles, type Engagement } from "./profile";
  * Three lanes: work, study, and HelloWorld Technologies Ltd running alongside work.
  */
 export const LANES = [
-  { id: "work", label: "work", tone: "var(--fg)" },
+  { id: "work", label: "work", tone: "var(--lane-work)" },
   // Per-theme colours, defined in globals.css.
   { id: "study", label: "study", tone: "var(--lane-study)" },
   { id: "helloworld", label: "helloworld", tone: "var(--lane-helloworld)" },

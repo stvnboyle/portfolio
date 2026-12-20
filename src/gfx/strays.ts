@@ -203,9 +203,9 @@ export class StrayLayer {
   }
 }
 
-/** Idle body colour: light slate on the dark page, deeper on paper. Mirrors vs_agents in agents-render.wgsl. */
+/** Idle body colour: light slate on the dark page, soft lavender slate on paper. Mirrors vs_agents in agents-render.wgsl. */
 const IDLE: Rgb = [0.6, 0.63, 0.72];
-const IDLE_PAPER: Rgb = [0.34, 0.37, 0.46];
+const IDLE_PAPER: Rgb = [0.6, 0.6, 0.74];
 const rgb = (c: Rgb, k = 1, alpha = 1) =>
   `rgb(${c.map((v) => Math.round(Math.min(1, Math.max(0, v * k)) * 255)).join(" ")} / ${alpha})`;
 const mixRgb = (a: Rgb, b: Rgb, t: number): Rgb => a.map((v, i) => v + (b[i] - v) * t) as Rgb;

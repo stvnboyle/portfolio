@@ -98,9 +98,10 @@ fn vs_agents(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -
   // Empty slots collapse to nothing.
   out.position = select(vec4f(0.0), toClip(world), alive > 0.5);
   out.local = local;
-  // Idle robots are light slate on the dark page, a deeper slate on paper. Mirrored in strays.ts.
+  // Idle robots are light slate on the dark page, a soft lavender slate on paper, light enough
+  // that the coloured ones at work stand out. Mirrored in strays.ts.
   let paper = view.look.x > 0.5;
-  let idle = select(vec3f(0.6, 0.63, 0.72), vec3f(0.34, 0.37, 0.46), paper);
+  let idle = select(vec3f(0.6, 0.63, 0.72), vec3f(0.6, 0.6, 0.74), paper);
   out.color = mix(idle, tint.rgb * 1.1 + vec3f(0.06), smoothstep(0.0, 0.7, tint.w));
   out.tint = vec4f(tint.rgb, smoothstep(0.0, 0.7, tint.w));
   // Keep the name readable: idle agents fade out over the copy.

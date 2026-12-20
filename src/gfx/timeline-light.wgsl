@@ -29,10 +29,10 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let px = 1.0 / light.frame.z;
   let hy = light.head.x;
   let on = light.head.y;
-  // On paper the light is drawn as ink: crisp strokes with only a hint of halo,
+  // On paper the light is drawn as coloured ink: crisp strokes with a softer halo,
   // since a wide glow reads as a smudge rather than light.
   let paper = light.look.x > 0.5;
-  let halo = select(1.0, 0.35, paper);
+  let halo = select(1.0, 0.6, paper);
   // Colour and coverage are kept apart so deep inks stay opaque (dark mode
   // simply adds light, its alpha taken from the brightest channel).
   var col = vec3f(0.0);

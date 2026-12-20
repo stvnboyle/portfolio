@@ -70,21 +70,23 @@ fn paperSky(uv: vec2f, v: f32) -> vec3f {
   let tint = sky.tint.rgb;
   let activity = sky.tint.a;
 
-  let page = vec3f(0.965, 0.965, 0.957);
+  // Mirrors --bg in globals.css: soft stone, not white.
+  let page = vec3f(0.922, 0.914, 0.89);
   let above = horizon - v;
 
-  // A cool, slightly deeper grey at the horizon, settling back to the page.
-  var col = mix(vec3f(0.9, 0.91, 0.935), page, smoothstep(-0.05, 0.6, above));
+  // A cooler, slightly deeper stone at the horizon, settling back to the page.
+  var col = mix(vec3f(0.875, 0.875, 0.885), page, smoothstep(-0.05, 0.6, above));
 
+  // The horizon picks up the open tasks' colour, more than on the dark page needs.
   let band = exp(-abs(above) * 10.0);
-  col = mix(col, tint, band * (0.05 + 0.1 * activity));
+  col = mix(col, tint, band * (0.08 + 0.16 * activity));
 
   let x = uv.x * aspect;
   let fold = fbm(vec2f(x * 0.8 + t * 0.012, t * 0.02));
   let curtain = smoothstep(0.42, 0.85, fbm(vec2f(x * 1.6 + fold * 2.2, above * 2.5 - t * 0.015)));
   let reach = smoothstep(0.0, 0.06, above) * (1.0 - smoothstep(0.08, 0.42, above));
   let auroraColor = mix(vec3f(0.35, 0.45, 0.95), tint, 0.55);
-  col = mix(col, auroraColor, curtain * reach * (0.06 + 0.05 * activity));
+  col = mix(col, auroraColor, curtain * reach * (0.09 + 0.07 * activity));
 
   // Trails on the dot grid: faint graphite at rest, the trail's colour where the swarm has worked.
   let px = vec2f(uv.x, v) * trails.view.xy;
@@ -95,7 +97,7 @@ fn paperSky(uv: vec2f, v: f32) -> vec3f {
   let aa = max(fwidth(px.x), 1e-3);
   let dot = (1.0 - smoothstep(-0.5 * aa, 0.5 * aa, length(px - centre) - (0.8 + 1.3 * glow))) * fadeOut;
   col = mix(col, vec3f(0.42, 0.44, 0.52), dot * 0.22);
-  let ink = lit / max(glow, 1e-3) * 0.85;
+  let ink = lit / max(glow, 1e-3) * 0.95;
   col = mix(col, ink, dot * min(1.0, glow * 1.6));
 
   return mix(col, page, smoothstep(0.7, 1.0, v));
